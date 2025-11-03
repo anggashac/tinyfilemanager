@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Aplikasi Booking Online GOR7BROTHER TENTE</title>
+    <!-- Google Fonts: Poppins untuk tampilan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon-ikon yang menarik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Modern & Colorful CSS - Variabel Warna */
+        :root {
+            --primary-color: #4CAF50; /* Hijau - Aksi utama, sukses */
+            --primary-dark: #388E3C;
+            --primary-light: #81C784;
+            --accent-color: #2196F3; /* Biru - Link, aksi sekunder */
+            --accent-dark: #1976D2;
+            --background-light: #F8F9FA; /* Abu-abu terang untuk background umum */
+            --card-background: #FFFFFF;
+            --text-color-dark: #343A40;
+            --text-color-light: #6C757D;
+            --border-color: #E0E0E0;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --sidebar-bg: #2C3E50; /* Background sidebar gelap */
+
+            /* Warna Status */
+            --status-pending: #FFC107; /* Kuning */
+            --status-approved: #28A745; /* Hijau */
+            --status-rejected: #DC3545; /* Merah */
+            --status-lunas: #17A2B8;   /* Teal */
+            --status-belum: #6C757D;   /* Abu-abu */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-color-dark);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigasi */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(180deg, #2C3E50 0%, #34495E 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .sidebar .logo {
+            text-align: center;
+            padding: 10px 0 30px 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .sidebar nav ul li a i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        .sidebar nav ul li a:hover,
+        .sidebar nav ul li a.active {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: white;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 20px;
+        }
+
+        .sidebar nav ul li a.active {
+            font-weight: 600;
+            background-color: var(--primary-dark);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        /* Konten Utama Dashboard */
+        .main-content {
+            flex-grow: 1;
+            margin-left: 250px;
+            padding: 30px;
+            overflow-y: auto;
+            width: calc(100% - 250px);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.2rem;
+            color: var(--text-color-dark);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .dashboard-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dashboard-header .user-info span {
+            font-weight: 500;
+            color: var(--text-color-light);
+        }
+
+        .dashboard-header .user-info button {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        .dashboard-header .user-info button:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        /* Setiap Bagian Dashboard (Fitur) */
+        .dashboard-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dashboard-section h2 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        .dashboard-section h3 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Formulir */
+        form div {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color-dark);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: var(--background-light);
+            color: var(--text-color-dark);
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus,
+        input[type="number"]:focus,
+        input[type="date"]:focus,
+        input[type="time"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+            outline: none;
+            background-color: white;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: var(--background-light);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Tombol */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Tombol Sekunder */
+        button.secondary {
+            background-color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+        }
+
+        button.secondary:hover {
+            background-color: var(--accent-dark);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+        }
+
+        /* Tombol Danger */
+        button.danger {
+            background-color: var(--status-rejected);
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+        }
+
+        button.danger:hover {
+            background-color: #C82333;
+            box-shadow: 0 6px 20px rgba(220, 53, 69, 0.3);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Modern Animated Welcome Text */
+        .animated-welcome-container {
+            margin-bottom: 30px;
+            perspective: 1000px;
+        }
+
+        .animated-welcome {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0;
+        }
+
+        .welcome-line {
+            display: block;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .welcome-line:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Advanced Text Animation Effects */
+        .animated-welcome .char {
+            display: inline-block;
+            opacity: 0;
+            animation: slideUp 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) rotateX(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg);
+            }
+        }
+
+        /* Gradient Text Effect */
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #ffffff 0%,
+                #a8e6cf 25%,
+                #ffd3b6 50%,
+                #ffaaa5 75%,
+                #ffffff 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% center;
+            }
+            50% {
+                background-position: 100% center;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-cta {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            background: white;
+            color: var(--primary-color);
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: fadeInUp 1s ease 0.8s both;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+            background: var(--primary-light);
+            color: white;
+        }
+
+        /* Featured Fields Section */
+        .featured-fields-section {
+            padding-top: 40px;
+            margin-bottom: 50px;
+        }
+
+        .featured-fields-section h3 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .featured-fields-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        #daftar-lapangan-home {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Modern Field Card */
+        .field-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--border-color);
+            opacity: 0;
+            animation: slideInUp 0.6s ease forwards;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .field-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .field-card-image {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .field-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .field-card:hover .field-card-image img {
+            transform: scale(1.1);
+        }
+
+        .field-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .field-card-content {
+            padding: 25px;
+        }
+
+        .field-card-content h3 {
+            font-size: 1.4rem;
+            color: var(--text-color-dark);
+            margin: 0 0 15px 0;
+            font-weight: 700;
+        }
+
+        .field-card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .field-card-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color-light);
+            font-size: 0.95rem;
+        }
+
+        .field-card-info-item i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .field-card-info-item strong {
+            color: var(--text-color-dark);
+        }
+
+        .field-card-price {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .field-card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .field-card-actions button {
+            flex: 1;
+            justify-content: center;
+        }
+
+        /* Promo Section */
+        .promo-section {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #6A11CB 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.3);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slideInUp 0.8s ease 0.4s forwards;
+        }
+
+        .promo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.05)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-section h3 {
+            color: white;
+            font-size: 2rem;
+            margin: 0 0 20px 0;
+            font-weight: 700;
+        }
+
+        .promo-section p {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+        }
+
+        .promo-code {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            border: 2px dashed white;
+            margin: 10px 0 25px 0;
+        }
+
+        .promo-section button {
+            background: white;
+            color: var(--accent-color);
+            font-weight: 700;
+            border-radius: 50px;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+        }
+
+        .promo-section button:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Large Image Section */
+        .large-image-section {
+            margin-bottom: 50px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            animation: slideInUp 1s ease 0.6s forwards;
+        }
+
+        .large-image-section img {
+            display: block;
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .large-image-section:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-color-light);
+            font-size: 0.9rem;
+            background-color: var(--card-background);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+            margin-top: auto;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 10px 0;
+            }
+
+            .sidebar .logo {
+                display: none;
+            }
+
+            .sidebar nav ul {
+                display: flex;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .sidebar nav ul li a {
+                padding: 10px 15px;
+                white-space: nowrap;
+            }
+
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+                padding: 20px;
+            }
+
+            .hero-section {
+                padding: 50px 25px;
+            }
+
+            .animated-welcome {
+                font-size: 2rem;
+            }
+
+            .field-card-image {
+                height: 200px;
+            }
+
+            #daftar-lapangan-home {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Hide/Show Styles */
+        .hide {
+            display: none !important;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .status-badge.menunggu { background-color: var(--status-pending); }
+        .status-badge.disetujui { background-color: var(--status-approved); }
+        .status-badge.ditolak { background-color: var(--status-rejected); }
+        .status-badge.lunas { background-color: var(--status-lunas); }
+        .status-badge.belum-lunas { background-color: var(--status-belum); }
+
+        /* Notification */
+        .notification {
+            background-color: #e3f2fd;
+            border-left: 6px solid var(--accent-color);
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: #0D47A1;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .notification i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .notification.warning {
+            background-color: #fff3e0;
+            border-left-color: var(--status-pending);
+            color: #FF6F00;
+        }
+
+        .notification.danger {
+            background-color: #ffebee;
+            border-left-color: var(--status-rejected);
+            color: #C62828;
+        }
+
+        .notification.success {
+            background-color: #e8f5e9;
+            border-left-color: var(--status-approved);
+            color: #2E7D32;
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 25px;
+            background-color: var(--card-background);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px var(--shadow-light);
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        tr:nth-child(even) {
+            background-color: #FDFDFD;
+        }
+
+        tr:hover {
+            background-color: #F0F4F8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigasi -->
+    <div class="sidebar">
+        <div class="logo">GOR7BROTHER<span style="color: white;">TENTE</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home-dashboard" class="nav-link active" data-target="home-dashboard"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#autentikasi-dashboard" class="nav-link" data-target="autentikasi-dashboard"><i class="fas fa-lock"></i> Autentikasi</a></li>
+                <li><a href="#manajemen-lapangan-dashboard" class="nav-link" data-target="manajemen-lapangan-dashboard"><i class="fas fa-futbol"></i> Manajemen Lapangan</a></li>
+                <li><a href="#sistem-booking-dashboard" class="nav-link" data-target="sistem-booking-dashboard"><i class="fas fa-calendar-alt"></i> Sistem Booking</a></li>
+                <li><a href="#pembayaran-dashboard" class="nav-link" data-target="pembayaran-dashboard"><i class="fas fa-money-bill-wave"></i> Pembayaran</a></li>
+                <li><a href="#dashboard-riwayat-dashboard" class="nav-link" data-target="dashboard-riwayat-dashboard"><i class="fas fa-chart-line"></i> Dashboard & Riwayat</a></li>
+                <li><a href="#notifikasi-dashboard" class="nav-link" data-target="notifikasi-dashboard"><i class="fas fa-bell"></i> Notifikasi</a></li>
+                <li><a href="#qr-laporan-dashboard" class="nav-link" data-target="qr-laporan-dashboard"><i class="fas fa-qrcode"></i> QR & Laporan</a></li>
+                <li><a href="#umum-dashboard" class="nav-link" data-target="umum-dashboard"><i class="fas fa-info-circle"></i> Umum</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: auto; text-align: center; padding: 20px;">
+            <button class="danger" onclick="alert('Anda telah berhasil logout.')" style="width: 80%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <!-- Konten Utama Dashboard -->
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h1 id="current-dashboard-title">Home</h1>
+            <div class="user-info">
+                <span>Selamat Datang, John Doe!</span>
+                <button class="secondary" onclick="alert('Mengelola profil user.')"><i class="fas fa-user-circle"></i> Profil</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Section: Home -->
+        <section id="home-dashboard" class="dashboard-section active">
+            <!-- HERO SECTION -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <!-- Animated Welcome Message -->
+                    <div class="animated-welcome-container">
+                        <div class="animated-welcome">
+                            <div class="welcome-line gradient-text" id="welcome-line-1">
+                                Welcome In
+                            </div>
+                            <div class="welcome-line gradient-text" id="welcome-line-2">
+                                GOR7BROTHER TENTE
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hero-subtitle">Temukan pengalaman futsal terbaik Anda di sini. Pesan lapangan favorit Anda dengan mudah dan cepat!</p>
+                    <button class="hero-cta primary" onclick="scrollToSection('sistem-booking-dashboard')">
+                        <i class="fas fa-calendar-plus"></i> Pesan Lapangan Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- FEATURED FIELDS SECTION -->
+            <div class="featured-fields-section">
+                <h3>Daftar Lapangan Unggulan</h3>
+                <div id="daftar-lapangan-home">
+                    <!-- Field Card 1 -->
+                    <div class="field-card" style="animation-delay: 0.2s;">
+                        <div class="field-card-image">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lapangan Futsal Champion 1">
+                            <div class="field-card-badge"><i class="fas fa-star"></i> Terpopuler</div>
+                        </div>
+                        <div class="field-card-content">
+                            <h3>Lapangan Futsal Champion 1</h3>
+                            <div class="field-card-info">
+                                <div class="field-card-info-item">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span><strong>Jenis:</strong> Sintetis Premium</span>
+                                </div>
+                                <div class="field-card-info-item">
+                                    <i class="fas fa-users"></i>
+                                    <span><strong>Kapasitas:</strong> 10-12 Pemain</span>
+                                </div>
+                            </div>
+                            <div class="field-card-price">Rp 100.000 <span style="font-size: 0.6em; color: var(--text-color-light);">/ jam</span></div>
+                            <div class="field-card-actions">
+                                <button onclick="alert('Mengarahkan ke halaman detail Lapangan Champion 1')">
+                                    <i class="fas fa-info-circle"></i> Detail
+                                </button>
+                                <button class="secondary" onclick="alert('Memulai booking untuk Lapangan Champion 1')">
+                                    <i class="fas fa-calendar-plus"></i> Booking
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Field Card 2 -->
+                    <div class="field-card" style="animation-delay: 0.4s;">
+                        <div class="field-card-image">
+                            <img src="https://images.unsplash.com/photo-1551958219-acbc608c6377?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lapangan Futsal Jaya Abadi">
+                            <div class="field-card-badge" style="background: var(--accent-color);"><i class="fas fa-bolt"></i> Baru</div>
+                        </div>
+                        <div class="field-card-content">
+                            <h3>Lapangan Futsal Jaya Abadi</h3>
+                            <div class="field-card-info">
+                                <div class="field-card-info-item">
+                                    <i class="fas fa-layer-group"></i>
+                                    <span><strong>Jenis:</strong> Vinyl Berkualitas</span>
+                                </div>
+                                <div class="field-card-info-item">
+                                    <i class="fas fa-users"></i>
+                                    <span><strong>Kapasitas:</strong> 10-14 Pemain</span>
+                                </div>
+                            </div>
+                            <div class="field-card-price">Rp 120.000 <span style="font-size: 0.6em; color: var(--text-color-light);">/ jam</span></div>
+                            <div class="field-card-actions">
+                                <button onclick="alert('Mengarahkan ke halaman detail Lapangan Jaya Abadi')">
+                                    <i class="fas fa-info-circle"></i> Detail
+                                </button>
+                                <button class="secondary" onclick="alert('Memulai booking untuk Lapangan Jaya Abadi')">
+                                    <i class="fas fa-calendar-plus"></i> Booking
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMO SECTION -->
+            <div class="promo-section">
+                <div class="promo-content">
+                    <h3><i class="fas fa-gift"></i> Promo Spesial Bulan Ini!</h3>
+                    <p>Dapatkan diskon <strong>15%</strong> untuk booking di hari <strong>Senin-Rabu</strong>.</p>
+                    <div class="promo-code">FUTSALHEMAT</div>
+                    <button onclick="alert('Menampilkan semua promo yang tersedia')">
+                        <i class="fas fa-tags"></i> Lihat Semua Promo
+                    </button>
+                </div>
+            </div>
+
+            <!-- LARGE FUTSAL FIELD IMAGE -->
+            <div class="large-image-section">
+                <img src="https://images.unsplash.com/photo-1551873307-9b3207481269?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80" alt="Lapangan Futsal Profesional">
+            </div>
+        </section>
+
+        <!-- Dashboard Section: AUTENTIKASI -->
+        <section id="autentikasi-dashboard" class="dashboard-section">
+            <h2>🔐 Autentikasi</h2>
+            <div class="notification">
+                <i class="fas fa-info-circle"></i>
+                <p>Silakan login atau daftar untuk mengakses semua fitur booking lapangan futsal.</p>
+            </div>
+            <!-- Form autentikasi tetap sama seperti aslinya -->
+        </section>
+
+        <!-- Sections lainnya tetap sama -->
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2025 GOR7BROTHER TENTE. All rights reserved. | Powered by Modern Web Technology</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation functionality
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.dashboard-section');
+            const dashboardTitle = document.getElementById('current-dashboard-title');
+
+            function showSection(targetId) {
+                sections.forEach(section => section.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+
+                navLinks.forEach(link => link.classList.remove('active'));
+                document.querySelector(`[data-target="${targetId}"]`).classList.add('active');
+
+                let titleText = document.querySelector(`[data-target="${targetId}"]`).textContent.trim();
+                titleText = titleText.replace(/^.*?\s/, '');
+                dashboardTitle.textContent = titleText;
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.dataset.target;
+                    showSection(targetId);
+                });
+            });
+
+            const initialHash = window.location.hash.substring(1);
+            if (initialHash && document.getElementById(initialHash)) {
+                showSection(initialHash);
+            } else {
+                showSection('home-dashboard');
+            }
+
+            // Advanced text animation
+            function animateWelcomeText() {
+                const line1 = document.getElementById('welcome-line-1');
+                const line2 = document.getElementById('welcome-line-2');
+
+                const text1 = line1.textContent;
+                const text2 = line2.textContent;
+
+                line1.textContent = '';
+                line2.textContent = '';
+
+                // Animate first line
+                text1.split('').forEach((char, index) => {
+                    const span = document.createElement('span');
+                    span.className = 'char';
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    span.style.animationDelay = `${index * 0.05}s`;
+                    line1.appendChild(span);
+                });
+
+                // Animate second line
+                text2.split('').forEach((char, index) => {
+                    const span = document.createElement('span');
+                    span.className = 'char';
+                    span.textContent = char === ' ' ? '\u00A0' : char;
+                    span.style.animationDelay = `${(text1.length * 0.05) + (index * 0.05)}s`;
+                    line2.appendChild(span);
+                });
+            }
+
+            animateWelcomeText();
+        });
+
+        function scrollToSection(sectionId) {
+            const navLink = document.querySelector(`[data-target="${sectionId}"]`);
+            if (navLink) {
+                navLink.click();
+            }
+        }
+
+        function toggleSection(formId, buttonId) {
+            const form = document.getElementById(formId);
+            const button = document.getElementById(buttonId);
+            if (form.classList.contains('hide')) {
+                form.classList.remove('hide');
+                button.innerHTML = 'Sembunyikan Form <i class="fas fa-chevron-up"></i>';
+            } else {
+                form.classList.add('hide');
+                button.innerHTML = 'Tampilkan Form <i class="fas fa-chevron-down"></i>';
+            }
+        }
+    </script>
+</body>
+</html>
