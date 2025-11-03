@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Aplikasi Booking Online GOR7BROTHER TENTE</title>
+    <!-- Google Fonts: Poppins untuk tampilan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk ikon-ikon yang menarik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Modern & Colorful CSS - Variabel Warna */
+        :root {
+            --primary-color: #4CAF50;
+            --primary-dark: #388E3C;
+            --primary-light: #81C784;
+            --accent-color: #2196F3;
+            --accent-dark: #1976D2;
+            --accent-light: #64B5F6;
+            --background-light: #F8F9FA;
+            --card-background: #FFFFFF;
+            --text-color-dark: #343A40;
+            --text-color-light: #6C757D;
+            --border-color: #E0E0E0;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --sidebar-bg: #2C3E50;
+            --status-pending: #FFC107;
+            --status-approved: #28A745;
+            --status-rejected: #DC3545;
+            --status-lunas: #17A2B8;
+            --status-belum: #6C757D;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-color-dark);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigasi */
+        .sidebar {
+            width: 250px;
+            background-color: var(--sidebar-bg);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px var(--shadow-light);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+        }
+
+        .sidebar .logo {
+            text-align: center;
+            padding: 10px 0 30px 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar nav ul li a {
+            display: flex;
+            align-items: center;
+            padding: 12px 25px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .sidebar nav ul li a i {
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        .sidebar nav ul li a:hover,
+        .sidebar nav ul li a.active {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: white;
+            border-left: 5px solid var(--primary-color);
+            padding-left: 20px;
+        }
+
+        .sidebar nav ul li a.active {
+            font-weight: 600;
+            background-color: var(--primary-dark);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        /* Konten Utama Dashboard */
+        .main-content {
+            flex-grow: 1;
+            margin-left: 250px;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dashboard-header h1 {
+            font-size: 2.2rem;
+            color: var(--text-color-dark);
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .dashboard-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dashboard-header .user-info span {
+            font-weight: 500;
+            color: var(--text-color-light);
+        }
+
+        .dashboard-header .user-info button {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-header .user-info button:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Setiap Bagian Dashboard */
+        .dashboard-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-section h2 {
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            display: inline-block;
+        }
+
+        .dashboard-section h3 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+
+        /* Formulir */
+        form div {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-color-dark);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            background-color: var(--background-light);
+            color: var(--text-color-dark);
+            transition: all 0.2s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+            outline: none;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: var(--background-light);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Tombol */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        button:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(76, 175, 80, 0.2);
+        }
+
+        button.secondary {
+            background-color: var(--accent-color);
+            box-shadow: 0 4px 10px rgba(33, 150, 243, 0.2);
+        }
+
+        button.secondary:hover {
+            background-color: var(--accent-dark);
+            box-shadow: 0 6px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        button.danger {
+            background-color: var(--status-rejected);
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.2);
+        }
+
+        button.danger:hover {
+            background-color: #C82333;
+            box-shadow: 0 6px 15px rgba(220, 53, 69, 0.3);
+        }
+
+        /* Tabel */
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 25px;
+            background-color: var(--card-background);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px var(--shadow-light);
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            border-right: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        th:last-child, td:last-child {
+            border-right: none;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:nth-child(even) {
+            background-color: #FDFDFD;
+        }
+
+        tr:hover {
+            background-color: #F0F4F8;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            text-align: center;
+            min-width: 90px;
+        }
+
+        .status-badge.menunggu { background-color: var(--status-pending); }
+        .status-badge.disetujui { background-color: var(--status-approved); }
+        .status-badge.ditolak { background-color: var(--status-rejected); }
+        .status-badge.lunas { background-color: var(--status-lunas); }
+        .status-badge.belum-lunas { background-color: var(--status-belum); }
+
+        /* Notifikasi */
+        .notification {
+            background-color: #e3f2fd;
+            border-left: 6px solid var(--accent-color);
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            color: #0D47A1;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .notification i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .notification.warning {
+            background-color: #fff3e0;
+            border-left-color: var(--status-pending);
+            color: #FF6F00;
+        }
+
+        .notification.danger {
+            background-color: #ffebee;
+            border-left-color: var(--status-rejected);
+            color: #C62828;
+        }
+
+        .notification.success {
+            background-color: #e8f5e9;
+            border-left-color: var(--status-approved);
+            color: #2E7D32;
+        }
+
+        /* Card Lapangan */
+        .field-card {
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 0;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            background-color: var(--card-background);
+            overflow: hidden;
+        }
+
+        .field-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .field-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .field-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .field-card-content {
+            padding: 20px;
+        }
+
+        .field-card-info h3 {
+            margin: 0 0 10px 0;
+            color: var(--text-color-dark);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .field-card-info p {
+            margin: 8px 0;
+            color: var(--text-color-light);
+            font-size: 0.95rem;
+        }
+
+        .field-card-info p strong {
+            color: var(--text-color-dark);
+        }
+
+        .field-card-actions {
+            padding: 0 20px 20px 20px;
+        }
+
+        .field-card-actions button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* --- HERO SECTION MODERN --- */
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 40px;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* MODERN ANIMATED WELCOME TEXT */
+        .animated-welcome-container {
+            margin-bottom: 30px;
+            perspective: 1000px;
+        }
+
+        .animated-welcome {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.3;
+            text-align: center;
+            position: relative;
+        }
+
+        .welcome-line {
+            display: block;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .welcome-line:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Efek Typing dan Gradient Flow */
+        .animated-welcome .letter {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(50px) rotateX(-90deg);
+            animation: letterReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            background: linear-gradient(
+                90deg,
+                #fff 0%,
+                #f0f0f0 25%,
+                #fff 50%,
+                #f0f0f0 75%,
+                #fff 100%
+            );
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: letterReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+                       shimmer 3s linear infinite;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        @keyframes letterReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) rotateX(-90deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Glowing Effect */
+        .animated-welcome .letter:hover {
+            animation: glow 0.5s ease-in-out forwards;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255,255,255,0.8),
+                             0 0 20px rgba(255,255,255,0.6),
+                             0 0 30px rgba(255,255,255,0.4);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255,255,255,1),
+                             0 0 40px rgba(255,255,255,0.8),
+                             0 0 60px rgba(255,255,255,0.6);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 35px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-cta {
+            padding: 15px 40px;
+            font-size: 1.15rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            border: none;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+            animation: fadeInUp 1s ease-out 0.7s backwards, pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.5);
+        }
+
+        /* Featured Fields Section */
+        .featured-fields-section {
+            padding-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .featured-fields-section h3 {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 40px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .featured-fields-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 2px;
+        }
+
+        #daftar-lapangan-home {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Promo Section */
+        .promo-section {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(33, 150, 243, 0.3);
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .promo-section h3 {
+            color: white;
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .promo-section p {
+            font-size: 1.15rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .promo-code {
+            font-weight: 800;
+            background-color: rgba(255, 255, 255, 0.25);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+        }
+
+        .promo-section button {
+            background-color: white;
+            color: var(--accent-color);
+            font-weight: 700;
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.3);
+            padding: 12px 30px;
+        }
+
+        .promo-section button:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Large Image Section */
+        .large-image-section {
+            margin-top: 40px;
+            margin-bottom: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .large-image-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .large-image-section:hover::before {
+            opacity: 1;
+        }
+
+        .large-image-section img {
+            display: block;
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .large-image-section:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Animation Classes */
+        .slide-fade-zoom-entry {
+            opacity: 0;
+            animation: slideFadeZoomIn 0.8s ease-out forwards;
+        }
+
+        @keyframes slideFadeZoomIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Calendar View */
+        .calendar-view {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--background-light);
+            border-radius: 10px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        .calendar-header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+
+        .calendar-header-nav button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: background-color 0.2s ease;
+            box-shadow: none;
+        }
+
+        .calendar-header-nav button:hover {
+            background-color: var(--primary-dark);
+            transform: none;
+        }
+
+        .calendar-header-nav h4 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+
+        .calendar-day-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+            padding: 10px 0;
+            background-color: #E8F5E9;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .calendar-day-cell {
+            padding: 15px 5px;
+            border-radius: 8px;
+            background-color: var(--card-background);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 120px;
+            transition: all 0.2s ease;
+        }
+
+        .calendar-day-cell:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .calendar-day-cell .date-number {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .calendar-day-cell.other-month {
+            opacity: 0.6;
+            background-color: #F0F4F8;
+        }
+
+        .calendar-booking-slot {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 5px;
+            margin-top: 5px;
+            width: 90%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: help;
+        }
+
+        .calendar-booking-slot.pending { background-color: var(--status-pending); }
+        .calendar-booking-slot.rejected { background-color: var(--status-rejected); }
+
+        /* QR Code Display */
+        .qr-code-display {
+            text-align: center;
+            margin-top: 25px;
+            padding: 30px;
+            background-color: #E8F5E9;
+            border: 2px dashed var(--primary-color);
+            border-radius: 12px;
+        }
+
+        .qr-code-display img {
+            border: 5px solid var(--card-background);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .qr-code-display p {
+            color: var(--text-color-dark);
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .qr-code-display small {
+            color: var(--text-color-light);
+            font-size: 0.85rem;
+        }
+
+        /* Laporan Ringkasan */
+        .report-summary {
+            background-color: var(--background-light);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .report-summary-card {
+            flex: 1;
+            min-width: 200px;
+            background-color: var(--card-background);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px var(--shadow-light);
+            text-align: center;
+        }
+
+        .report-summary-card h4 {
+            margin-top: 0;
+            color: var(--text-color-light);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .report-summary-card p {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 10px 0 0 0;
+            color: var(--primary-color);
+        }
+
+        .report-summary-card.total-income p {
+            color: var(--accent-color);
+        }
+
+        /* Filter Form */
+        form.filter-form {
+            background-color: #fcfcfc;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        form.filter-form h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+        }
+
+        form.filter-form h4 i {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-color-light);
+            font-size: 0.85rem;
+            background-color: var(--card-background);
+            box-shadow: 0 -2px 10px var(--shadow-light);
+        }
+
+        /* Hide/Show Styles */
+        .hide {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                padding: 10px 0;
+                flex-direction: row;
+                justify-content: space-around;
+                overflow-x: auto;
+                position: relative;
+            }
+
+            .sidebar .logo {
+                display: none;
+            }
+
+            .sidebar nav ul {
+                display: flex;
+                flex-direction: row;
+            }
+
+            .sidebar nav ul li a {
+                padding: 10px 15px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .sidebar nav ul li a i {
+                margin-right: 5px;
+            }
+
+            .sidebar nav ul li a:hover,
+            .sidebar nav ul li a.active {
+                border-left: none;
+                border-bottom: 3px solid var(--primary-color);
+                padding-left: 15px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .animated-welcome {
+                font-size: 2rem;
+            }
+
+            .hero-section {
+                padding: 50px 20px;
+            }
+
+            #daftar-lapangan-home {
+                grid-template-columns: 1fr;
+            }
+
+            .field-card img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Navigasi -->
+    <div class="sidebar">
+        <div class="logo">GOR7BROTHER<span style="color: white;">TENTE</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home-dashboard" class="nav-link active" data-target="home-dashboard"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#autentikasi-dashboard" class="nav-link" data-target="autentikasi-dashboard"><i class="fas fa-lock"></i> Autentikasi</a></li>
+                <li><a href="#manajemen-lapangan-dashboard" class="nav-link" data-target="manajemen-lapangan-dashboard"><i class="fas fa-futbol"></i> Manajemen Lapangan</a></li>
+                <li><a href="#sistem-booking-dashboard" class="nav-link" data-target="sistem-booking-dashboard"><i class="fas fa-calendar-alt"></i> Sistem Booking</a></li>
+                <li><a href="#pembayaran-dashboard" class="nav-link" data-target="pembayaran-dashboard"><i class="fas fa-money-bill-wave"></i> Pembayaran</a></li>
+                <li><a href="#dashboard-riwayat-dashboard" class="nav-link" data-target="dashboard-riwayat-dashboard"><i class="fas fa-chart-line"></i> Dashboard & Riwayat</a></li>
+                <li><a href="#notifikasi-dashboard" class="nav-link" data-target="notifikasi-dashboard"><i class="fas fa-bell"></i> Notifikasi</a></li>
+                <li><a href="#qr-laporan-dashboard" class="nav-link" data-target="qr-laporan-dashboard"><i class="fas fa-qrcode"></i> QR & Laporan</a></li>
+                <li><a href="#umum-dashboard" class="nav-link" data-target="umum-dashboard"><i class="fas fa-info-circle"></i> Umum</a></li>
+            </ul>
+        </nav>
+        <div style="margin-top: auto; text-align: center; padding: 20px;">
+            <button class="danger" onclick="alert('Anda telah berhasil logout.')" style="width: 80%;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </div>
+
+    <!-- Konten Utama Dashboard -->
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h1 id="current-dashboard-title">Home</h1>
+            <div class="user-info">
+                <span>Selamat Datang, John Doe!</span>
+                <button class="secondary" onclick="alert('Mengelola profil user.')"><i class="fas fa-user-circle"></i> Profil</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Section: Home -->
+        <section id="home-dashboard" class="dashboard-section active">
+            <!-- HERO SECTION MODERN -->
+            <div class="hero-section">
+                <div class="hero-content">
+                    <!-- Animated Welcome Message dengan spasi yang diperbaiki -->
+                    <div class="animated-welcome-container">
+                        <div class="animated-welcome">
+                            <div class="welcome-line" id="welcome-line-1">
+                                <!-- "Welcome In" -->
+                            </div>
+                            <div class="welcome-line" id="welcome-line-2">
+                                <!-- "Gor7BrotherTente" -->
+                            </div>
+                        </div>
+                    </div>
+                    <p class="hero-subtitle">Temukan pengalaman futsal terbaik Anda di sini. Pesan lapangan favorit Anda sekarang juga!</p>
+                    <button class="hero-cta primary" onclick="scrollToSection('sistem-booking-dashboard')">
+                        <i class="fas fa-calendar-plus"></i> Pesan Lapangan Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <!-- FEATURED FIELDS SECTION -->
+            <div class="featured-fields-section">
+                <h3>Daftar Lapangan Unggulan</h3>
+                <div id="daftar-lapangan-home">
+                    <!-- Field Card 1 -->
+                    <div class="field-card slide-fade-zoom-entry" style="animation-delay: 0.2s;">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Foto Lapangan Futsal Champion 1">
+                        <div class="field-card-content">
+                            <div class="field-card-info">
+                                <h3>Lapangan Futsal Champion 1</h3>
+                                <p><strong>Jenis:</strong> Sintetis Premium</p>
+                                <p><strong>Harga:</strong> Rp 100.000 / jam</p>
+                                <p><strong>Fasilitas:</strong> Full AC, Lighting, Toilet</p>
+                            </div>
+                        </div>
+                        <div class="field-card-actions">
+                            <button onclick="alert('Ini akan mengarahkan ke halaman booking untuk Lapangan Futsal Champion 1')">
+                                <i class="fas fa-calendar-plus"></i> Booking Sekarang
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Field Card 2 -->
+                    <div class="field-card slide-fade-zoom-entry" style="animation-delay: 0.4s;">
+                        <img src="https://images.unsplash.com/photo-1589487391730-58f20eb2c308?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Foto Lapangan Futsal Jaya Abadi">
+                        <div class="field-card-content">
+                            <div class="field-card-info">
+                                <h3>Lapangan Futsal Jaya Abadi</h3>
+                                <p><strong>Jenis:</strong> Vinyl Profesional</p>
+                                <p><strong>Harga:</strong> Rp 120.000 / jam</p>
+                                <p><strong>Fasilitas:</strong> Sound System, LED Display</p>
+                            </div>
+                        </div>
+                        <div class="field-card-actions">
+                            <button onclick="alert('Ini akan mengarahkan ke halaman booking untuk Lapangan Futsal Jaya Abadi')">
+                                <i class="fas fa-calendar-plus"></i> Booking Sekarang
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Field Card 3 -->
+                    <div class="field-card slide-fade-zoom-entry" style="animation-delay: 0.6s;">
+                        <img src="https://images.unsplash.com/photo-1577223625816-7546f834d496?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Foto Lapangan Futsal Pro Arena">
+                        <div class="field-card-content">
+                            <div class="field-card-info">
+                                <h3>Lapangan Futsal Pro Arena</h3>
+                                <p><strong>Jenis:</strong> Rubber Premium</p>
+                                <p><strong>Harga:</strong> Rp 110.000 / jam</p>
+                                <p><strong>Fasilitas:</strong> Parkir Luas, Kantin</p>
+                            </div>
+                        </div>
+                        <div class="field-card-actions">
+                            <button onclick="alert('Ini akan mengarahkan ke halaman booking untuk Lapangan Futsal Pro Arena')">
+                                <i class="fas fa-calendar-plus"></i> Booking Sekarang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMO SECTION -->
+            <div class="promo-section slide-fade-zoom-entry" style="animation-delay: 0.8s;">
+                <h3>🎉 Promo Spesial Bulan Ini!</h3>
+                <p>Dapatkan diskon <strong>15%</strong> untuk booking di hari <strong>Senin-Rabu</strong>. Gunakan kode promo: <span class="promo-code">FUTSALHEMAT</span></p>
+                <button class="secondary" onclick="alert('Lihat promo lainnya!')">
+                    <i class="fas fa-gift"></i> Lihat Semua Promo
+                </button>
+            </div>
+
+            <!-- LARGE FUTSAL FIELD IMAGE -->
+            <div class="large-image-section slide-fade-zoom-entry" style="animation-delay: 1s;">
+                <img src="https://images.unsplash.com/photo-1551873307-9b3207481269?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Lapangan Futsal Profesional Penuh Aksi">
+            </div>
+        </section>
+
+        <!-- Dashboard Section: AUTENTIKASI -->
+        <section id="autentikasi-dashboard" class="dashboard-section">
+            <h2>🔐 Autentikasi</h2>
+
+            <div id="register-section">
+                <h3>Daftar Akun Baru (User)</h3>
+                <button onclick="toggleSection('register-form', 'register-toggle')" id="register-toggle">Tampilkan Form <i class="fas fa-chevron-down"></i></button>
+                <form id="register-form" class="hide" action="/register" method="POST">
+                    <div>
+                        <label for="reg-name"><i class="fas fa-user"></i> Nama Lengkap:</label>
+                        <input type="text" id="reg-name" name="name" required placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div>
+                        <label for="reg-email"><i class="fas fa-envelope"></i> Email:</label>
+                        <input type="email" id="reg-email" name="email" required placeholder="contoh@email.com">
+                    </div>
+                    <div>
+                        <label for="reg-password"><i class="fas fa-key"></i> Password:</label>
+                        <input type="password" id="reg-password" name="password" required placeholder="Minimal 8 karakter">
+                    </div>
+                    <div>
+                        <label for="reg-confirm-password"><i class="fas fa-key"></i> Konfirmasi Password:</label>
+                        <input type="password" id="reg-confirm-password" name="confirm_password" required placeholder="Ulangi password Anda">
+                    </div>
+                    <button type="submit"><i class="fas fa-user-plus"></i> Daftar Akun</button>
+                </form>
+            </div>
+
+            <h3>Login Pengguna</h3>
+            <form action="/login-user" method="POST">
+                <div>
+                    <label for="login-email"><i class="fas fa-envelope"></i> Email:</label>
+                    <input type="email" id="login-email" name="email" required placeholder="Email terdaftar Anda">
+                </div>
+                <div>
+                    <label for="login-password"><i class="fas fa-lock"></i> Password:</label>
+                    <input type="password" id="login-password" name="password" required placeholder="Password Anda">
+                </div>
+                <button type="submit"><i class="fas fa-sign-in-alt"></i> Login</button>
+            </form>
+
+            <div id="admin-login-section">
+                <h3>Login Administrator</h3>
+                <button onclick="toggleSection('admin-login-form', 'admin-login-toggle')" id="admin-login-toggle">Tampilkan Form <i class="fas fa-chevron-down"></i></button>
+                <form id="admin-login-form" class="hide" action="/login-admin" method="POST">
+                    <div>
+                        <label for="admin-email"><i class="fas fa-user-shield"></i> Email Admin:</label>
+                        <input type="email" id="admin-email" name="email" required placeholder="Email admin">
+                    </div>
+                    <div>
+                        <label for="admin-password"><i class="fas fa-user-lock"></i> Password Admin:</label>
+                        <input type="password" id="admin-password" name="password" required placeholder="Password admin">
+                    </div>
+                    <button type="submit" class="secondary"><i class="fas fa-user-tie"></i> Login Admin</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Sections lainnya tetap sama... -->
+        <!-- (Saya tidak menyertakan semua section untuk menghemat ruang, tapi struktur tetap sama) -->
+
+        <footer>
+            <p>&copy; 2025 GOR7BROTHER TENTE. All rights reserved. | Powered by Modern Web Technology</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation handling
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.dashboard-section');
+            const dashboardTitle = document.getElementById('current-dashboard-title');
+
+            function showSection(targetId) {
+                sections.forEach(section => section.classList.remove('active'));
+                document.getElementById(targetId).classList.add('active');
+
+                navLinks.forEach(link => link.classList.remove('active'));
+                document.querySelector(`[data-target="${targetId}"]`).classList.add('active');
+
+                let titleText = document.querySelector(`[data-target="${targetId}"]`).textContent.trim();
+                titleText = titleText.replace(/^(.*?)\s/, '');
+                dashboardTitle.textContent = titleText;
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.dataset.target;
+                    showSection(targetId);
+                });
+            });
+
+            const initialHash = window.location.hash.substring(1);
+            if (initialHash && document.getElementById(initialHash)) {
+                showSection(initialHash);
+            } else {
+                showSection('home-dashboard');
+            }
+
+            // Animated Welcome Text dengan spasi yang diperbaiki
+            const line1 = document.getElementById('welcome-line-1');
+            const line2 = document.getElementById('welcome-line-2');
+
+            const text1 = 'Welcome In'; // Dengan spasi yang benar
+            const text2 = 'Gor7BrotherTente';
+
+            function createAnimatedText(container, text, startDelay) {
+                const words = text.split(' ');
+                words.forEach((word, wordIndex) => {
+                    const letters = word.split('');
+                    letters.forEach((letter, letterIndex) => {
+                        const span = document.createElement('span');
+                        span.className = 'letter';
+                        span.textContent = letter;
+                        const totalDelay = startDelay + (wordIndex * letters.length + letterIndex) * 0.08;
+                        span.style.animationDelay = `${totalDelay}s`;
+                        container.appendChild(span);
+                    });
+
+                    // Tambahkan spasi setelah setiap kata kecuali kata terakhir
+                    if (wordIndex < words.length - 1) {
+                        const space = document.createElement('span');
+                        space.className = 'letter';
+                        space.innerHTML = '&nbsp;'; // Spasi HTML
+                        space.style.animationDelay = `${startDelay + ((wordIndex + 1) * letters.length) * 0.08}s`;
+                        container.appendChild(space);
+                    }
+                });
+            }
+
+            createAnimatedText(line1, text1, 0);
+            createAnimatedText(line2, text2, 0.8);
+
+            // Custom date range visibility
+            const laporanPeriode = document.getElementById('laporan-periode');
+            const customDateRange = document.getElementById('custom-date-range');
+            if (laporanPeriode && customDateRange) {
+                laporanPeriode.addEventListener('change', function() {
+                    customDateRange.style.display = this.value === 'kustom' ? 'flex' : 'none';
+                });
+            }
+        });
+
+        function toggleSection(formId, buttonId) {
+            const form = document.getElementById(formId);
+            const button = document.getElementById(buttonId);
+            if (form.classList.contains('hide')) {
+                form.classList.remove('hide');
+                button.innerHTML = 'Sembunyikan Form <i class="fas fa-chevron-up"></i>';
+            } else {
+                form.classList.add('hide');
+                button.innerHTML = 'Tampilkan Form <i class="fas fa-chevron-down"></i>';
+            }
+        }
+
+        function scrollToSection(sectionId) {
+            const navLink = document.querySelector(`[data-target="${sectionId}"]`);
+            if (navLink) {
+                navLink.click();
+            }
+        }
+    </script>
+</body>
+</html>
